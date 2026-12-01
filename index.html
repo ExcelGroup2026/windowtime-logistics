@@ -62,6 +62,11 @@ document.addEventListener('DOMContentLoaded', async function() {
         e.target.tagName, String(e.target.src || e.target.href || ''));
       return;
     }
+    // Errors thrown by scripts the phone's browser app injects (not this page) — ignore.
+    if (/WebViewJavascriptBridge|__gCrWeb|_AutofillCallbackHandler|zaloJSV2|ucapi|mttJSBridge/.test(String(e.message || ''))) {
+      console.warn('[bundle] ignored browser-injected error:', e.message);
+      return;
+    }
     var p = document.body || document.documentElement;
     var d = document.getElementById('__bundler_err') || p.appendChild(document.createElement('div'));
     d.id = '__bundler_err';
